@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Film poétique</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #fff4e8;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide.active { opacity: 1; }
+.slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.text {
+  position: absolute;
+  bottom: 35px;
+  left: 6%;
+  right: 6%;
+  background: rgba(0,0,0,0.62);
+  padding: 24px;
+  border-radius: 18px;
+  font-size: 34px;
+  line-height: 1.35;
+  text-align: center;
+}
+.flowers {
+  font-size: 36px;
+  color: #ffb66b;
+  margin-bottom: 10px;
+}
+button {
+  position: absolute;
+  z-index: 10;
+  top: 20px;
+  left: 20px;
+  font-size: 22px;
+  padding: 12px 20px;
+}
+</style>
+</head>
+<body>
+
+<button onclick="startFilm()">▶ Démarrer le film</button>
+
+<audio id="music" src="piano%20piano.mp3"></audio>
+
+<div id="film"></div>
+
+<script>
+const slides = [
+["scene_corrigee_1_1.png", "Devant cette photo, le temps semble s’arrêter. C’est une de ces images qui restent gravées."],
+["scene_corrigee_1_2.png", "Une sorte d’ancre flottante dans l’océan de ma mémoire. Ma fille, toute petite encore, blottie dans mes bras."],
+["scene_corrigee_2_1.png", "Ses yeux grands ouverts sur le monde, des éclats de lumière pure, encore ignorants du chaos des jours."],
+["scene_corrigee_2_2.png", "Ses petits doigts qui s’agrippent à moi comme pour s’assurer que tout est bien réel, que je suis là, solide et immuable."],
+["scene_corrigee_2_3.png", "Mais elle le sait. C’est pour cela qu’elle regarde ailleurs."],
+["scene_corrigee_3_1.png", "Et moi, je la tiens avec toute la tendresse dont je suis capable, avec cet instinct brut et protecteur."],
+["scene_corrigee_3_2.png", "Mes bras sont devenus son refuge, mon corps un rempart contre tout ce qui pourrait l’effrayer."],
+["scene_corrigee_3_3.png", "Je me souviens de ce moment doux comme une caresse, un échange d’amour sans mots, mais si rempli de bonheur."],
+["scene_corrigee_4_1.png", "À cet instant précis, je ne sais pas encore toutes les histoires que nous écrirons ensemble."],
+["scene_corrigee_4_2.png", "Dans ses bras minuscules, je retrouve une version de moi que j’avais presque oubliée. Le monde devient soudain plus lumineux."],
+["scene_corrigee_4_3.png", "« Donnez à ceux que vous aimez des ailes pour voler, des racines pour revenir et des raisons de rester. »<br><br>Musique : Adoración Araujo"]
+];
+
+const film = document.getElementById("film");
+
+slides.forEach((s, i) => {
+  film.innerHTML += `
+    <div class="slide" id="slide${i}">
+      <img src="${s[0]}">
+      <div class="text">
+        <div class="flowers">❀ ❁ ✿ ❀ ❁ ✿</div>
+        ${s[1]}
+      </div>
+    </div>`;
+});
+
+let current = 0;
+const duration = 10500;
+
+function startFilm() {
+  document.querySelector("button").style.display = "none";
+  const music = document.getElementById("music");
+  music.volume = 0.72;
+  music.play();
+
+  document.getElementById("slide0").classList.add("active");
+
+  setInterval(() => {
+    document.getElementById("slide" + current).classList.remove("active");
+    current++;
+    if (current < slides.length) {
+      document.getElementById("slide" + current).classList.add("active");
+    }
+  }, duration);
+}
+</script>
+
+</body>
+</html>
